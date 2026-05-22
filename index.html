@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reunion | Exclusive Invite</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden; position: relative;
+        }
+
+        .ambient-orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.4; z-index: 0;
+            animation: breathe 8s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 400px; height: 400px; background: #6366f1; top: -10%; left: -10%; }
+        .orb-2 { width: 500px; height: 500px; background: #db2777; bottom: -20%; right: -10%; animation-delay: -4s; }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        .screen {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0; pointer-events: none; transform: translateY(30px) scale(0.95);
+            z-index: 10;
+        }
+        .screen.active { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        #screen-1 .invite-box {
+            width: 320px; padding: 50px 30px; border-radius: 24px; text-align: center;
+            cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        #screen-1 .invite-box:hover { transform: translateY(-5px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+        .invite-icon { font-size: 60px; margin-bottom: 20px; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+        .invite-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 10px; color: #fff; }
+        .invite-subtitle { font-weight: 300; color: #cbd5e1; font-size: 14px; letter-spacing: 1px; }
+        
+        .pulse-text { margin-top: 30px; font-size: 12px; letter-spacing: 3px; color: #94a3b8; text-transform: uppercase; animation: pulseFade 2s infinite; }
+        @keyframes pulseFade { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+        .vault-title { 
+            font-family: 'Playfair Display', serif; font-size: 32px; 
+            margin-bottom: 30px; color: #fff; font-weight: 600; text-align: center;
+        }
+        #card-stack { position: relative; width: 90%; max-width: 360px; height: 500px; perspective: 1000px; }
+        
+        .swipe-card {
+            position: absolute; width: 100%; height: 100%; border-radius: 20px;
+            padding: 15px 15px 90px 15px; cursor: grab; touch-action: none;
+            transform-origin: 50% 100%; z-index: 2; overflow: hidden;
+            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .swipe-card:active { cursor: grabbing; }
+        
+        .card-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; pointer-events: none; }
+        .card-text {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 90px;
+            display: flex; justify-content: center; align-items: center; padding: 0 20px;
+            color: #f8fafc; font-weight: 400; font-size: 16px; text-align: center; letter-spacing: 0.5px;
+        }
+
+        .vip-pass {
+            width: 340px; padding: 40px 25px; border-radius: 24px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .vip-pass::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg); animation: shine 6s infinite; pointer-events: none;
+        }
+        @keyframes shine { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
+
+        .vip-title { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 15px; color: #fff; }
+        .vip-desc { font-weight: 300; color: #cbd5e1; font-size: 15px; margin-bottom: 35px; line-height: 1.6; }
+
+        .btn {
+            width: 100%; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600;
+            cursor: pointer; text-decoration: none; display: block; margin-bottom: 15px;
+            transition: all 0.3s ease; border: none; letter-spacing: 1px;
+        }
+        .btn-primary { background: #f8fafc; color: #0f172a; box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+        .btn-primary:hover { background: #e2e8f0; transform: translateY(-2px); }
+        
+        .btn-outline { background: transparent; color: #f8fafc; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        .confetti { position: absolute; z-index: 100; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <div id="screen-1" class="screen active">
+        <div class="glass-panel invite-box" onclick="openSurprise()">
+            <div class="invite-icon">✨</div>
+            <h1 class="invite-title">A Special Delivery</h1>
+            <p class="invite-subtitle">Class 12th Memories inside</p>
+            <div class="pulse-text">Tap to unwrap</div>
+        </div>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <h2 class="vault-title">The Archives</h2>
+        <div id="card-stack"></div>
+        <div class="pulse-text" style="margin-top: 40px;">Swipe to reveal</div>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <div class="glass-panel vip-pass">
+            <h1 class="vip-title">The Reunion</h1>
+            <p class="vip-desc">Some bonds are meant to last forever. It's time to bring the squad back together.</p>
+            
+            <a href="https://ig.me/j/AbZO00mrxfZoNESE/" class="btn btn-primary" target="_blank">Join the Instagram Group</a>
+            
+            <button class="btn btn-outline" onclick="goBackToMemories()">⬅ Back to Memories</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+        // Aapka Original Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyCUO1Nj7e2vzNN5ToVkfV6D-7v2UrcRRig",
+            authDomain: "meetup-d3ac7.firebaseapp.com",
+            projectId: "meetup-d3ac7",
+            storageBucket: "meetup-d3ac7.firebasestorage.app",
+            messagingSenderId: "711090145347",
+            appId: "1:711090145347:web:bcd02c7f1a084e190b6cf6",
+            measurementId: "G-0F80NC72D1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let bgAudio = null;
+        let originalStackHTML = ''; 
+        let preloadedMusicUrl = ""; 
+
+        // Page load hote hi gaane ka link fetch kar lo
+        const musicRef = ref(db, 'settings/music');
+        get(musicRef).then((snapshot) => {
+            if (snapshot.exists() && snapshot.val() !== "") {
+                preloadedMusicUrl = snapshot.val();
+            }
+        }).catch(e => console.log("Music fetch error", e));
+
+        window.openSurprise = async function() {
+            // Click hote hi bina kisi delay ke gaana play karo
+            if (preloadedMusicUrl !== "" && !bgAudio) {
+                bgAudio = new Audio(preloadedMusicUrl);
+                bgAudio.loop = true;
+                bgAudio.volume = 0.6;
+                let playPromise = bgAudio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Browser ne abhi bhi block kiya:", error);
+                    });
+                }
+            }
+
+            const s1 = document.getElementById('screen-1');
+            s1.innerHTML = `<div class="glass-panel invite-box"><h2 style="color: white; font-family: 'Playfair Display', serif;">Decrypting Vault...</h2></div>`;
+
+            // Fetch data from Realtime Database
+            const memoriesRef = ref(db, 'memories');
+            const snapshot = await get(memoriesRef);
+            
+            let stackHTML = '';
+            if (snapshot.exists()) {
+                snapshot.forEach((childSnapshot) => {
+                    const data = childSnapshot.val();
+                    stackHTML += `
+                    <div class="swipe-card">
+                        <img class="card-img" src="${data.image}" alt="Memory">
+                        <div class="card-text">${data.message}</div>
+                    </div>`;
+                });
+            }
+
+            const cardStack = document.getElementById('card-stack');
+            cardStack.innerHTML = stackHTML || `<h3 style="color:white; text-align:center; padding-top: 50px;">No memories found. Admin panel se photos add karo!</h3>`;
+            
+            // Backup HTML for "Back to Memories" feature
+            originalStackHTML = cardStack.innerHTML; 
+
+            fireConfetti();
+            
+            s1.style.opacity = '0';
+            s1.style.transform = 'translateY(-30px) scale(0.95)';
+            
+            setTimeout(() => {
+                s1.classList.remove('active');
+                document.getElementById('screen-2').classList.add('active');
+                if(snapshot.exists()) initSwipeCards(); 
+                else setTimeout(window.showFinalScreen, 3000);
+            }, 600);
+        }
+
+        function initSwipeCards() {
+            const cards = document.querySelectorAll('.swipe-card');
+            let cardsLeft = cards.length;
+
+            [...cards].reverse().forEach((card) => {
+                let startX = 0, currentX = 0, isDragging = false;
+                
+                const startDrag = (clientX) => { startX = clientX; isDragging = true; card.style.transition = 'none'; };
+                card.addEventListener('touchstart', e => startDrag(e.touches[0].clientX), {passive: true});
+                card.addEventListener('mousedown', e => startDrag(e.clientX));
+
+                const moveDrag = (clientX) => {
+                    if(!isDragging) return;
+                    currentX = clientX - startX;
+                    card.style.transform = `translate(${currentX}px, 0) rotate(${currentX * 0.04}deg)`;
+                };
+                card.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX), {passive: true});
+                card.addEventListener('mousemove', e => moveDrag(e.clientX));
+
+                const endDrag = () => {
+                    if(!isDragging) return;
+                    isDragging = false;
+                    
+                    if (Math.abs(currentX) > 100) {
+                        card.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s';
+                        card.style.transform = `translate(${currentX > 0 ? 800 : -800}px, 0) rotate(${currentX * 0.1}deg)`;
+                        card.style.opacity = '0';
+                        
+                        setTimeout(() => { card.style.display = 'none'; updateStack(); }, 600);
+                        
+                        cardsLeft--;
+                        if(cardsLeft === 0) setTimeout(window.showFinalScreen, 800);
+                    } else {
+                        card.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                        card.style.transform = `translate(0, 0) rotate(0deg)`;
+                    }
+                    currentX = 0;
+                };
+
+                card.addEventListener('touchend', endDrag);
+                card.addEventListener('mouseup', endDrag);
+                card.addEventListener('mouseleave', endDrag);
+            });
+            
+            function updateStack() {
+                const remainingCards = Array.from(document.querySelectorAll('.swipe-card')).filter(c => c.style.display !== 'none');
+                remainingCards.reverse().forEach((c, i) => {
+                    c.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s';
+                    if(i === 0) { c.style.transform = `translate(0, 0) scale(1)`; c.style.opacity = '1'; }
+                    else if(i === 1) { c.style.transform = `translateY(10px) scale(0.95)`; c.style.opacity = '0.8'; }
+                    else if(i === 2) { c.style.transform = `translateY(20px) scale(0.90)`; c.style.opacity = '0.5'; }
+                });
+            }
+            updateStack();
+        }
+
+        window.showFinalScreen = function() {
+            document.getElementById('screen-2').classList.remove('active');
+            document.getElementById('screen-3').classList.add('active');
+            setTimeout(fireConfetti, 300);
+        }
+
+        window.goBackToMemories = function() {
+            // Hide the final screen
+            document.getElementById('screen-3').classList.remove('active');
+            
+            // Restore the cards from backup
+            const cardStack = document.getElementById('card-stack');
+            cardStack.innerHTML = originalStackHTML; 
+            
+            // Show the archives screen again
+            document.getElementById('screen-2').classList.add('active');
+            
+            // Re-initialize the swipe logic for the restored cards
+            initSwipeCards(); 
+        }
+
+        function fireConfetti() {
+            const colors = ['#f8fafc', '#cbd5e1', '#e2e8f0', '#fbbf24', '#f472b6', '#818cf8'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = (Math.random() * -10) + 'vh';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                let size = Math.random() * 6 + 4; 
+                confetti.style.width = size + 'px'; confetti.style.height = (Math.random() > 0.5 ? size * 2.5 : size) + 'px';
+                if(Math.random() > 0.5) confetti.style.borderRadius = '50%';
+                confetti.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                confetti.style.animationDelay = (Math.random() * 0.2) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 7000);
+            }
+        }
+    </script>
+</body>
+</html>
